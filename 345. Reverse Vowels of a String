@@ -1,0 +1,24 @@
+class Solution(object):
+    def reverseVowels(self, s):
+        """
+        :type s: str
+        :rtype: str
+        """
+        vowels = ["a","e","i","o","u"]
+        index = []
+        nstring = []
+        string = list(s)
+        for i in range(len(string)):
+            letter = string[i]
+            nstring.append(letter)
+            if letter.lower() in vowels:
+                index.append(i)
+            
+        rindex = index[::-1]
+
+        for i in range(len(index)):
+            nstring[rindex[i]] = string[index[i]]
+            
+
+
+        return  "".join(nstring)
